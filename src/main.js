@@ -7,6 +7,7 @@ import robotB64 from './robot_glb.js';
 import { forward, decodeInt16 } from './eegnet.js';
 import d1 from './data_s1.js';
 import d2 from './data_s2.js';
+import { currentUser, saveSession } from './account/api.js';
 
 const USERS = { s1: d1, s2: d2 };
 const CLS = ['Left hand', 'Right hand', 'Feet'];
@@ -224,7 +225,21 @@ function reveal() {
   updateStatic();
 }
 function next() { idx = (idx + 1) % USERS[user].meta.n_shown; startTrial(); }
-function switchUser(u) { user = u; idx = 0; tally = { ok: 0, n: 0 }; startTrial(); }
+// ---------- save the session of a signed-in user ----------
+// A session = the trials played for one recorded person. It is saved when the visitor switches person
+// or leaves the page. Visitors who are not signed in are never saved. A failure here never stops the demo.
+let signedIn = false;
+currentUser().then((u) => { signedIn = !!u; const a = $('acct'); if (a) { a.textContent = u ? 'My profile' : 'Sign in'; a.href = u ? 'profile.html' : 'login.html'; } }).catch(() => {});
+function flushSession() {
+  if (!signedIn || tally.n < 1) return;
+  const row = { subject: USERS[user].meta.subject, trials: tally.n, correct: tally.ok };
+  tally = { ok: 0, n: 0 };
+  saveSession(row).catch((e) => console.warn('Session not saved:', e && e.message));
+}
+addEventListener('pagehide', flushSession);
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') flushSession(); });
+
+function switchUser(u) { flushSession(); user = u; idx = 0; tally = { ok: 0, n: 0 }; startTrial(); }
 $('next').onclick = next;
 $('auto').onclick = () => { auto = !auto; $('auto').classList.toggle('on', auto); $('auto').textContent = auto ? 'Auto play: ON' : 'Auto play'; };
 document.querySelectorAll('.utab').forEach((b) => (b.onclick = () => switchUser(b.dataset.u)));
@@ -246,6 +261,8 @@ function loop() {
   requestAnimationFrame(loop);
 }
 startTrial(); loop();
+// hide the loading screen once the first frame is drawn
+requestAnimationFrame(() => requestAnimationFrame(() => { const b = $('boot'); if (b) { b.classList.add('gone'); setTimeout(() => b.remove(), 600); } }));
 // swatches
 const swBox = document.getElementById('swatches');
 VARIANTS.forEach((v, k) => { const b = document.createElement('button'); b.className = 'sw'; b.title = v.name; b.style.background = '#' + v.body.toString(16).padStart(6, '0'); b.style.borderColor = '#' + v.joint.toString(16).padStart(6, '0'); b.onclick = () => { setVariant(k); noteInput(); }; if (swBox) swBox.appendChild(b); });

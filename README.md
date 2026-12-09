@@ -1,3 +1,5 @@
+[![CI](https://github.com/Usmana74/eeg-bci-robot-demo/actions/workflows/ci.yml/badge.svg)](https://github.com/Usmana74/eeg-bci-robot-demo/actions/workflows/ci.yml)
+
 # Brain → Robot: EEG motor-imagery decoder with a virtual robot
 
 Final Year Project 2026 · PMAS-AAUR Rawalpindi · Supervisor: Prof. Dr. Yaser Hafeez
@@ -34,6 +36,27 @@ Per subject (EEGNet + alignment, 0 labelled trials): S1 82.9, S2 42.7, S3 81.3, 
 - Only 9 subjects: small effects cannot be detected. One dataset, one task. No claim of a new method or state of the art.
 
 The demo shows one trained model (seed 0): 85.2% for Subject 1 and 42.1% for Subject 2 on all 216 trials. The study table above averages 3 training runs, so the numbers differ slightly.
+
+## Project parts (FYP-I)
+| Part | Where | Notes |
+|---|---|---|
+| Decoder (EEGNet, pure JavaScript) | `src/eegnet.js` | Checked against PyTorch by `tests/decoder.test.mjs` |
+| 3D robot demo | `src/main.js`, `docs/index.html` | Works on phones, works offline (PWA) |
+| Accounts (sign up, sign in, profile) | `src/account/`, `docs/*.html` | Supabase PostgreSQL + Auth, see `ACCOUNTS.md` |
+| Database design | `supabase/schema.sql`, `DATABASE.md` | Row Level Security on every table |
+| Results page | `src/results/`, `docs/results.html` | Charts drawn from `results/results_full.csv` |
+| Tests + CI | `tests/`, `.github/workflows/ci.yml` | Unit tests and real-browser tests run on every push |
+
+## Test it
+```powershell
+npm install
+npm run build
+npm test            # 4 unit tests + 7 browser tests
+npm run serve       # open http://localhost:8000
+```
+
+## Honest scope
+This is a study on **recorded** EEG (BCI Competition IV-2a). The confidence-gated command mapper, the robustness study, live headset input and the physical arm are planned for FYP-II.
 
 ## Run it
 

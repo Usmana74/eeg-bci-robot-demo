@@ -1,5 +1,10 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Brain-computer interface demo: a decoder reads recorded EEG brain signals and a virtual robot responds. Final year project, PMAS-AAUR Rawalpindi.">
+<meta name="theme-color" content="#070b14">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <title>Brain → Robot · EEG Brain-Computer Interface</title>
 <style>
 :root{--bg:#070b14;--panel:#0c1322;--card:#0f192b;--line:#1b2840;--txt:#eef2f7;--mut:#8a9bb4;--ok:#22e06a;--bad:#ff4d5e;--amb:#ffb000;--cy:#38d8ff}
@@ -15,7 +20,7 @@ header{display:grid;grid-template-columns:minmax(120px,1fr) minmax(0,3fr) minmax
 .ttl{text-align:center;min-width:0}
 .ttl .k{font-size:.68em;letter-spacing:2.4px;text-transform:uppercase;color:var(--mut);font-weight:600}
 .ttl h1{margin:4px 0 0;font-size:1.35em;line-height:1.2;font-weight:700;text-wrap:balance}
-.ghost{background:transparent;color:var(--mut);border:1px solid var(--line);border-radius:8px;padding:7px 12px;cursor:pointer;font-size:.8em}
+.ghost{white-space:nowrap;background:transparent;color:var(--mut);border:1px solid var(--line);border-radius:8px;padding:7px 12px;cursor:pointer;font-size:.8em}
 .ghost:hover{color:#fff;border-color:#3a4c6b}
 
 /* ---------- main ---------- */
@@ -25,24 +30,24 @@ header{display:grid;grid-template-columns:minmax(120px,1fr) minmax(0,3fr) minmax
 .robotstate{position:absolute;left:28px;top:22px;pointer-events:none}
 .chip{font-size:1.55em;font-weight:700;margin-top:4px;letter-spacing:.1px}
 .chip.bad{color:#ffb3bb}
-.hint{position:absolute;right:24px;top:24px;color:#5f6f89;font-size:.74em;pointer-events:none}
+.hint{position:absolute;right:24px;top:24px;color:#93a3bd;font-size:.74em;pointer-events:none}
 .ctl{position:absolute;left:50%;bottom:26px;transform:translateX(-50%);display:flex;align-items:center;gap:10px}
-.primary{background:var(--cy);color:#04121c;border:0;border-radius:14px;padding:15px 34px;font-size:1.15em;font-weight:800;cursor:pointer;box-shadow:0 8px 28px #38d8ff33;transition:transform .12s}
+.primary{white-space:nowrap;background:var(--cy);color:#04121c;border:0;border-radius:14px;padding:15px 34px;font-size:1.15em;font-weight:800;cursor:pointer;box-shadow:0 8px 28px #38d8ff33;transition:transform .12s}
 .primary:hover{transform:translateY(-1px)}.primary:active{transform:translateY(1px)}
-.sec{background:#0a111ecc;color:var(--mut);border:1px solid var(--line);border-radius:14px;padding:14px 18px;font-size:.95em;cursor:pointer;backdrop-filter:blur(6px)}
+.sec{white-space:nowrap;background:#0a111ecc;color:var(--mut);border:1px solid var(--line);border-radius:14px;padding:14px 18px;font-size:.95em;cursor:pointer;backdrop-filter:blur(6px)}
 .sec.on{color:var(--ok);border-color:#22e06a66}
-.keys{position:absolute;left:28px;bottom:32px;color:#5f6f89;font-size:.72em;pointer-events:none}
+.keys{position:absolute;left:28px;bottom:32px;color:#93a3bd;font-size:.72em;pointer-events:none}
 .sws{position:absolute;right:22px;bottom:30px;display:flex;align-items:center;gap:8px}
-.sws span{color:#5f6f89;font-size:.72em}.sw{width:18px;height:18px;border-radius:50%;border:2px solid #333;cursor:pointer;padding:0}.sw.on{outline:2px solid var(--cy);outline-offset:2px}
+.sws span{color:#93a3bd;font-size:.72em}.sw{width:18px;height:18px;border-radius:50%;border:2px solid #333;cursor:pointer;padding:0}.sw.on{outline:2px solid var(--cy);outline-offset:2px}
 
 /* ---------- side panel ---------- */
 .side{background:var(--panel);border-left:1px solid var(--line);padding:18px 20px;display:flex;flex-direction:column;gap:16px;overflow:auto;min-height:0}
 .seg{display:grid;grid-template-columns:1fr 1fr;background:#0a111e;border:1px solid var(--line);border-radius:12px;padding:4px;gap:4px}
 .utab{background:transparent;color:var(--mut);border:0;border-radius:9px;padding:9px 6px;cursor:pointer;font-size:.95em;line-height:1.25}
-.utab small{display:block;font-size:.76em;opacity:.75}.utab.on{background:#16263f;color:#fff}
+.utab small{display:block;font-size:.76em}.utab.on{background:#16263f;color:#fff}
 section{display:flex;flex-direction:column;gap:8px}
 section>.lab{display:flex;justify-content:space-between;align-items:baseline}
-section>.lab em{font-style:normal;text-transform:none;letter-spacing:0;color:#5f6f89;font-size:1.05em}
+section>.lab em{font-style:normal;text-transform:none;letter-spacing:0;color:#93a3bd;font-size:1.05em}
 .box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
 #wave{width:100%;height:clamp(96px,15vh,170px);display:block}
 .row{display:flex;align-items:center;gap:10px;margin:7px 0}.row .n{width:6.2em}
@@ -56,7 +61,7 @@ section>.lab em{font-style:normal;text-transform:none;letter-spacing:0;color:#5f
 .big{font-size:2em;font-weight:800;line-height:1.05}.small{font-size:.76em;color:var(--mut);line-height:1.5;margin-top:4px}
 #why{display:none;font-size:.82em;color:#c9d5e6;line-height:1.55;background:#1a1405;border:1px solid #ffb00044;border-radius:12px;padding:11px 14px}
 #why.show{display:block}
-footer{padding:8px 28px;border-top:1px solid var(--line);background:#09101c;font-size:.72em;color:#5f6f89;text-align:center}
+footer{padding:8px 28px;border-top:1px solid var(--line);background:#09101c;font-size:.72em;color:#93a3bd;text-align:center}
 
 /* ---------- overlay ---------- */
 #overlay{position:fixed;inset:0;background:#030610ee;display:none;align-items:center;justify-content:center;z-index:9;padding:24px;backdrop-filter:blur(8px)}
@@ -66,21 +71,65 @@ footer{padding:8px 28px;border-top:1px solid var(--line);background:#09101c;font
 .how b{display:block;margin-bottom:8px;font-size:1.05em}.how p{margin:0;color:#c3cfe0;line-height:1.55;font-size:.95em}
 .real{margin-top:14px;border:1px solid #ffb00055;background:#2a1e05;border-radius:14px;padding:14px 16px;color:#ffe3a3;line-height:1.55;font-size:.95em}
 .next{margin-top:14px;color:var(--mut);font-size:.9em;line-height:1.6}.next b{color:#dbe4f0}
-.credit{margin-top:10px;color:#5f6f89;font-size:.8em}
+.credit{margin-top:10px;color:#93a3bd;font-size:.8em}
 .sheet .primary{margin-top:18px;padding:11px 22px;font-size:1em}
 @media(max-width:900px){.page{height:auto}.main{grid-template-columns:1fr}#stage{height:62vh}.how{grid-template-columns:1fr}header{grid-template-columns:1fr;text-align:center}.slot{justify-content:center}}
+
+/* ---------- boot screen ---------- */
+#boot{position:fixed;inset:0;z-index:50;background:#070b14;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;transition:opacity .45s}
+#boot.gone{opacity:0;pointer-events:none}
+#boot .ring{width:44px;height:44px;border-radius:50%;border:3px solid #1b2840;border-top-color:#38d8ff;animation:spin 1s linear infinite}
+#boot p{margin:0;color:#8a9bb4;font-size:.95rem;letter-spacing:.3px}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){#boot .ring{animation:none}}
+
+/* ---------- phones and small tablets ---------- */
+@media (max-width:860px){
+  html,body{font-size:15px}
+  .page{height:auto;min-height:100vh;display:block}
+  header{grid-template-columns:1fr;gap:8px;padding:10px 14px;text-align:center}
+  .slot,.slot.r{justify-content:center;flex-wrap:wrap;min-height:0}
+  .slot:first-child{display:none}
+  .ttl h1{font-size:1.05em}
+  .main{display:block}
+  #stage{height:58vh;min-height:340px}
+  .side{border-left:0;border-top:1px solid var(--line);overflow:visible}
+  .ctl{bottom:14px;gap:8px}.primary{padding:12px 22px;font-size:1em}.sec{padding:11px 12px;font-size:.85em}
+  .keys,.hint{display:none}
+  .sws{right:12px;bottom:78px}
+  .robotstate{left:14px;top:12px}
+}
+
+/* ---------- header v2: title on the left, links on the right ---------- */
+header.nav{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:12px 28px;border-bottom:1px solid var(--line);background:#0a111e}
+header.nav .ttl{text-align:left;flex:1 1 0;min-width:0}
+header.nav .ttl h1{font-size:clamp(.95rem,1.6vw,1.3rem);margin:3px 0 0}
+.links{display:flex;align-items:center;gap:4px;flex:none}
+.links a,.links button{background:none;border:0;color:var(--mut);font:inherit;font-size:.88rem;padding:8px 12px;border-radius:8px;cursor:pointer;text-decoration:none;white-space:nowrap}
+.links a:hover,.links button:hover{color:#fff;background:#14203a}
+.links a[aria-current]{color:#fff}
+.links .cta{border:1px solid var(--cy);color:var(--cy);margin-left:6px}
+.links .cta:hover{background:var(--cy);color:#04121c}
+.links a:focus-visible,.links button:focus-visible{outline:2px solid var(--cy);outline-offset:2px}
+@media (max-width:1100px){#fsbtn{display:none}}
+@media (max-width:900px){header.nav{flex-direction:column;align-items:stretch;gap:8px;padding:10px 16px}.links{overflow-x:auto;justify-content:flex-start;margin:0 -8px;padding-bottom:2px}}
 </style></head>
-<body><div class="page">
-<header>
-  <div class="slot"><img src="logo_uaar.png" alt="" onerror="this.remove()"></div>
+<body><div id="boot" role="status" aria-live="polite"><div class="ring"></div><p>Loading the brain decoder…</p></div><div class="page">
+<header class="nav">
   <div class="ttl">
-    <div class="k">Final Year Project 2026 · Open House</div>
+    <div class="k">FYP-I · PMAS-AAUR · 2026</div>
     <h1 id="ptitle">EEG-Based Brain-Computer Interface for Assistive Robotic Arm Control</h1>
   </div>
-  <div class="slot r"><img src="logo_uiit.png" alt="" onerror="this.remove()"><button class="ghost" id="helpbtn">How it works</button><button class="ghost" id="fsbtn">Full screen</button></div>
+  <nav class="links" aria-label="Main">
+    <a href="index.html" aria-current="page">Demo</a>
+    <a href="results.html">Results</a>
+    <button type="button" id="helpbtn">How it works</button>
+    <button type="button" id="fsbtn" title="Full screen">Full screen</button>
+    <a class="cta" id="acct" href="login.html">Sign in</a>
+  </nav>
 </header>
 
-<div class="main">
+<main class="main">
  <div id="stage">
   <div class="robotstate"><div class="lab">Robot</div><div class="chip" id="action">Waiting for a brain signal…</div></div>
   <div class="hint">Drag to rotate · scroll to zoom</div>
@@ -107,8 +156,8 @@ footer{padding:8px 28px;border-top:1px solid var(--line);background:#09101c;font
     <div style="text-align:right"><div class="big" id="tally" style="font-size:1.4em">0 / 0</div><div class="small">correct so far · <span id="trialno"></span></div></div></div></section>
 
   <div id="why"><b>Why is this one harder?</b> Brains differ. In our own test, 4 of the 9 people stayed below 50%. Some people's signals are hard to decode, a known research problem called <em>BCI inefficiency</em>. We show it honestly.</div>
- </div>
 </div>
+</main>
 
 <footer>Data: BCI Competition IV 2a (TU Graz) · Decoder: EEGNet neural network · 3D model: “Xbot” (Mixamo) · Rendering: three.js</footer>
 </div>
@@ -131,4 +180,5 @@ footer{padding:8px 28px;border-top:1px solid var(--line);background:#09101c;font
 (function(){var w=document.getElementById('why');function sync(){var t=document.querySelector('.utab.on');w.classList.toggle('show',!!t&&t.dataset.u==='s2')}
 new MutationObserver(sync).observe(document.querySelector('.seg'),{subtree:true,attributes:true,attributeFilter:['class']});sync()})();
 </script>
-<script src="app.js"></script></body></html>
+<script src="app.js"></script><script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));</script>
+</body></html>
