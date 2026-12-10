@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Results of the EEG brain-computer interface study: nine people, tested on a different day than the training day.">
+<meta name="theme-color" content="#070b14">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<title>Results · Brain → Robot</title>
+<link rel="stylesheet" href="account.css">
+<style>
+.wide{max-width:760px;margin:0 auto;padding:20px 16px 60px}
+.wide h1{font-size:26px;margin:8px 0}.wide h2{font-size:18px;margin:34px 0 6px}
+.wide p{color:#9fb3cf;line-height:1.6;margin:6px 0 14px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:18px 0}
+.stat{background:#0d1526;border:1px solid #1e2a44;border-radius:12px;padding:14px}
+.stat b{display:block;font-size:26px;color:#22d3ee}.stat span{font-size:13px;color:#9fb3cf}
+.chart{background:#0d1526;border:1px solid #1e2a44;border-radius:12px;padding:10px}
+.chart svg{width:100%;height:auto;display:block}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:13px;color:#cbd5e1;padding:6px 8px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.note{border-left:3px solid #f59e0b;padding:8px 12px;background:#0d1526;border-radius:0 8px 8px 0;color:#cbd5e1;font-size:14px}
+</style>
+</head><body>
+<header class="nav"><a class="brand" href="index.html">Brain → Robot<small>EEG Brain-Computer Interface · FYP-I</small></a><nav class="links" aria-label="Main"><a href="index.html">Demo</a><a href="results.html" aria-current="page">Results</a><a href="login.html">Sign in</a></nav></header>
+<main class="wide">
+  <h1>How well does it work?</h1>
+  <p>We trained the system on recordings from 8 people and tested it on a <b>ninth person it had never seen</b>, on a <b>different recording day</b>. We repeated this for all 9 people. This is the strict way to test, because it shows what would happen with a new user.</p>
+  <div class="stats" id="stats"></div>
+
+  <h2>1. More setup trials help a little</h2>
+  <p>The line shows accuracy when the new person gives us a few labelled trials to adjust the system. The red dashed line is pure guessing.</p>
+  <div class="chart" id="c1"></div>
+
+  <h2>2. People are very different</h2>
+  <p>Each bar is one person (no setup trials). The dashed red line is guessing. Persons 1 and 3 reach about 82%. Persons 5 and 7 are only a little above guessing (40% and 41%). Some brains are easy to read and some are not. This is a known problem in this field, and fixing it is the focus of the next semester.</p>
+  <div class="chart" id="c2"></div>
+
+  <h2>What this means (honest summary)</h2>
+  <p class="note">Accuracy is about 58% for 3 choices, where guessing gives 33%. This is far from perfect, and it is normal for a person the system has never seen. A simple classic method reaches a similar level. We show it so the numbers are honest, not to look better than they are. This is a study on recorded data. Live headset and physical arm control are planned for the next semester.</p>
+  <p>Data: BCI Competition IV-2a (9 people, 8 EEG channels, 3 actions: left hand, right hand, feet). Numbers are averages over 3 random seeds. Hover or tap a dot for the exact value.</p>
+</main>
+<script src="results.js"></script>
+<script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));</script>
+</body></html>

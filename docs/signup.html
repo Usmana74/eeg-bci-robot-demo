@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Brain-computer interface demo: a decoder reads recorded EEG brain signals and a virtual robot responds. Final year project, PMAS-AAUR Rawalpindi.">
+<meta name="theme-color" content="#070b14">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<title>Create your account · Brain → Robot</title>
+<link rel="stylesheet" href="account.css">
+</head><body>
+<header class="nav"><a class="brand" href="index.html">Brain → Robot<small>EEG Brain-Computer Interface · FYP-I</small></a><nav class="links" aria-label="Main"><a href="index.html">Demo</a><a href="results.html">Results</a><a href="login.html">Sign in</a></nav></header>
+<div class="auth"><aside class="pitch">
+  <h2>Create a free account</h2>
+  <p>It takes a minute. Your sessions are saved and private.</p>
+  <ul>
+    <li><i>1</i><div><b>Play the demo</b><span>Watch a real recorded brain signal move a virtual robot arm.</span></div></li>
+    <li><i>2</i><div><b>Sessions are saved</b><span>Every session is stored in a secure database, only for you.</span></div></li>
+    <li><i>3</i><div><b>See your results</b><span>Your profile shows how many trials the decoder got right.</span></div></li>
+  </ul>
+  <div class="facts"><div><b>58%</b>accuracy on new people</div><div><b>9</b>people tested</div><div><b>3</b>hand and feet actions</div></div>
+</aside>
+<div class="formside"><div id="banner" class="banner"></div>
+<main class="wrap"><div class="card">
+  <h1>Create your account</h1>
+  <p class="sub">Save your demo sessions and see how the decoder performed for you.</p>
+  <form id="form" novalidate>
+    <label for="name">Full name</label><input id="name" autocomplete="name" placeholder="Your name">
+    <label for="email">Email</label><input id="email" type="email" autocomplete="email" placeholder="you@example.com">
+    <label for="pw">Password</label><input id="pw" type="password" autocomplete="new-password" placeholder="At least 8 characters">
+    <label for="pw2">Repeat password</label><input id="pw2" type="password" autocomplete="new-password">
+    <button class="primary" id="go" type="submit">Create account</button>
+    <div id="msg" class="msg" role="alert"></div>
+  </form>
+  <div class="switch">Already have an account? <a href="login.html">Sign in</a></div>
+</div></main></div></div>
+<script src="signup.js"></script>
+<script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));</script>
+</body></html>

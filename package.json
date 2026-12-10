@@ -4,7 +4,7 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "build": "esbuild src/main.js --bundle --minify --format=iife --outfile=docs/app.js",
+    "build": "esbuild src/main.js --bundle --minify --format=iife --outfile=docs/app.js && esbuild src/account/signup.js --bundle --minify --format=iife --outfile=docs/signup.js && esbuild src/account/login.js --bundle --minify --format=iife --outfile=docs/login.js && esbuild src/account/profile.js --bundle --minify --format=iife --outfile=docs/profile.js && esbuild src/results/results.js --bundle --minify --format=iife --outfile=docs/results.js",
     "serve": "node scripts/serve.mjs 8000",
     "test:unit": "node --test tests/decoder.test.mjs",
     "test:e2e": "playwright test",
