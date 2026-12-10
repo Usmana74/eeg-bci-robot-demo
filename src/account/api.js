@@ -4,7 +4,9 @@ import { createClient } from '@supabase/supabase-js';
 import { SUPABASE_URL, SUPABASE_ANON_KEY } from './config.js';
 import { mock } from './mock.js';
 
-export const configured = !SUPABASE_URL.startsWith('YOUR-') && !SUPABASE_ANON_KEY.startsWith('YOUR-');
+// Automated tests set this flag in the browser so they always use the local fallback and never touch the real database.
+const forceLocal = (() => { try { return localStorage.getItem('bci_force_local') === '1'; } catch { return false; } })();
+export const configured = !forceLocal && !SUPABASE_URL.startsWith('YOUR-') && !SUPABASE_ANON_KEY.startsWith('YOUR-');
 export const mode = configured ? 'supabase' : 'local';
 
 let client = null;
