@@ -11,7 +11,7 @@ import { currentUser, saveSession } from './account/api.js';
 
 const USERS = { s1: d1, s2: d2 };
 const CLS = ['Left hand', 'Right hand', 'Feet'];
-const COL = ['#38bdf8', '#fbbf24', '#a78bfa'];
+const COL = ['#b78aff', '#e9d5ff', '#8b3dff'];
 const $ = (id) => document.getElementById(id);
 
 /* ---------- 3D scene ---------- */
@@ -24,8 +24,8 @@ renderer.shadowMap.enabled = true;
 renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 stage.appendChild(renderer.domElement);
 const scene = new THREE.Scene();
-scene.background = new THREE.Color(0x0a0f1a);
-scene.fog = new THREE.Fog(0x0a0f1a, 6, 14);
+scene.background = new THREE.Color(0x0b0718);
+scene.fog = new THREE.Fog(0x0b0718, 6, 14);
 const pm = new THREE.PMREMGenerator(renderer);
 scene.environment = pm.fromScene(new RoomEnvironment(), 0.04).texture;
 const camera = new THREE.PerspectiveCamera(32, 1, 0.1, 50);
@@ -41,12 +41,12 @@ sun.shadow.mapSize.set(2048, 2048);
 Object.assign(sun.shadow.camera, { left: -3, right: 3, top: 3, bottom: -1, near: 1, far: 12 });
 sun.shadow.camera.updateProjectionMatrix(); sun.shadow.bias = -0.0004;
 scene.add(sun);
-const rim = new THREE.DirectionalLight(0x4aa8ff, 1.6); rim.position.set(-3, 2.5, -3); scene.add(rim);
+const rim = new THREE.DirectionalLight(0x9d5cff, 1.6); rim.position.set(-3, 2.5, -3); scene.add(rim);
 
 // floor
-const floor = new THREE.Mesh(new THREE.CircleGeometry(6, 64), new THREE.MeshStandardMaterial({ color: 0x111827, roughness: 0.35, metalness: 0.5 }));
+const floor = new THREE.Mesh(new THREE.CircleGeometry(6, 64), new THREE.MeshStandardMaterial({ color: 0x1a1030, roughness: 0.35, metalness: 0.5 }));
 floor.rotation.x = -Math.PI / 2; floor.receiveShadow = true; scene.add(floor);
-const ring = new THREE.Mesh(new THREE.RingGeometry(1.05, 1.1, 96), new THREE.MeshBasicMaterial({ color: 0x38bdf8, transparent: true, opacity: 0.55, side: THREE.DoubleSide }));
+const ring = new THREE.Mesh(new THREE.RingGeometry(1.05, 1.1, 96), new THREE.MeshBasicMaterial({ color: 0xb78aff, transparent: true, opacity: 0.55, side: THREE.DoubleSide }));
 ring.rotation.x = -Math.PI / 2; ring.position.y = 0.005; scene.add(ring);
 
 // materials
@@ -149,7 +149,7 @@ addEventListener('resize', resize); resize();
 const wave = $('wave'), wctx = wave.getContext('2d');
 function fitCanvas() { const r = wave.getBoundingClientRect(); wave.width = r.width * devicePixelRatio; wave.height = r.height * devicePixelRatio; }
 addEventListener('resize', fitCanvas); fitCanvas();
-const CH_COL = ['#38bdf8', '#e5e7eb', '#fbbf24'];
+const CH_COL = ['#b78aff', '#f3e8ff', '#8b3dff'];
 let show = null; // Float32Array of current trial 3 x T
 function drawWave(progress) {
   const W = wave.width, H = wave.height; wctx.clearRect(0, 0, W, H);
@@ -157,7 +157,7 @@ function drawWave(progress) {
   wctx.font = `${12 * devicePixelRatio}px system-ui`; wctx.textBaseline = 'middle';
   for (let c = 0; c < 3; c++) {
     const y0 = lane * (c + 0.5);
-    wctx.strokeStyle = 'rgba(148,163,184,.15)'; wctx.beginPath(); wctx.moveTo(pad, y0); wctx.lineTo(W, y0); wctx.stroke();
+    wctx.strokeStyle = 'rgba(139,61,255,.22)'; wctx.beginPath(); wctx.moveTo(pad, y0); wctx.lineTo(W, y0); wctx.stroke();
     wctx.fillStyle = CH_COL[c]; wctx.fillText(['C3', 'Cz', 'C4'][c], 8 * devicePixelRatio, y0);
     if (!show) continue;
     const T = 1001, n = Math.max(2, Math.floor(T * progress));
@@ -169,7 +169,7 @@ function drawWave(progress) {
     }
     wctx.stroke();
   }
-  if (show && progress < 1) { const x = pad + (W - pad) * progress; wctx.strokeStyle = 'rgba(251,191,36,.7)'; wctx.beginPath(); wctx.moveTo(x, 0); wctx.lineTo(x, H); wctx.stroke(); }
+  if (show && progress < 1) { const x = pad + (W - pad) * progress; wctx.strokeStyle = 'rgba(213,184,255,.75)'; wctx.beginPath(); wctx.moveTo(x, 0); wctx.lineTo(x, H); wctx.stroke(); }
 }
 
 /* ---------- demo logic ---------- */
@@ -252,7 +252,7 @@ function loop() {
   tState += dt;
   if (state === 'decoding') { const pr = Math.min(1, tState / 3); drawWave(pr); if (pr >= 1) reveal(); }
   else { drawWave(1); }
-  if (state === 'shown' && tState > 3.5) { pose = POSES.idle; if (auto) next(); else { state = 'idle2'; setLight('#38bdf8'); } }
+  if (state === 'shown' && tState > 3.5) { pose = POSES.idle; if (auto) next(); else { state = 'idle2'; setLight('#b78aff'); } }
   if (pulse) { const k = 0.55 + 0.45 * Math.sin(t * 8); chestLight.material.color.copy(baseCol).multiplyScalar(k); glow.intensity = 0.3 + 0.5 * k; }
   poseStep(dt);
   robot.position.y = Math.sin(t * 1.6) * 0.004;

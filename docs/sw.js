@@ -1,8 +1,8 @@
 // Service worker: makes the site work offline.
 // Rule: try the network first (so a new version shows up at once); if the network fails, use the saved copy.
 // Only files from our own site are saved. Calls to the database (another website) are never touched.
-const CACHE = 'brain-robot-v1';
-const SHELL = ['./', 'index.html', 'login.html', 'signup.html', 'profile.html', 'results.html', 'account.css',
+const CACHE = 'brain-robot-v2';
+const SHELL = ['./', 'index.html', 'login.html', 'signup.html', 'profile.html', 'results.html', 'account.css', 'theme.css', 'fonts/inter-latin-400-normal.woff2', 'fonts/inter-latin-500-normal.woff2', 'fonts/inter-latin-600-normal.woff2', 'fonts/inter-latin-700-normal.woff2',
   'app.js', 'login.js', 'signup.js', 'profile.js', 'results.js', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png'];
 
 self.addEventListener('install', (e) => {
