@@ -3,7 +3,7 @@
 import S from './summary.json';
 
 const NS = 'http://www.w3.org/2000/svg';
-const COL = { 'EEGNet-ea': '#22d3ee', 'EEGNet-none': '#a78bfa', 'CSP+LDA': '#f59e0b' };
+const COL = { 'EEGNet-ea': '#b78aff', 'EEGNet-none': '#e9d5ff', 'CSP+LDA': '#ff9ecb' };
 const NAME = { 'EEGNet-ea': 'Deep model + alignment', 'EEGNet-none': 'Deep model (no alignment)', 'CSP+LDA': 'Classic method (CSP+LDA)' };
 const pct = (v) => (v * 100).toFixed(1) + '%';
 
@@ -22,15 +22,15 @@ function lineChart(root) {
   const x = (k) => L + (ks.indexOf(k) / (ks.length - 1)) * (W - L - R);
   const y = (v) => T + (1 - (v - 0.3) / 0.4) * (H - T - B);
   for (let v = 0.3; v <= 0.7001; v += 0.1) {
-    svg.append(el('line', { x1: L, x2: W - R, y1: y(v), y2: y(v), stroke: '#1e2a44' }));
-    svg.append(el('text', { x: L - 8, y: y(v) + 4, fill: '#8aa0c0', 'font-size': 12, 'text-anchor': 'end' }, Math.round(v * 100) + '%'));
+    svg.append(el('line', { x1: L, x2: W - R, y1: y(v), y2: y(v), stroke: '#2d1950' }));
+    svg.append(el('text', { x: L - 8, y: y(v) + 4, fill: '#bdb4ce', 'font-size': 12, 'text-anchor': 'end' }, Math.round(v * 100) + '%'));
   }
   svg.append(el('line', { x1: L, x2: W - R, y1: y(S.chance), y2: y(S.chance), stroke: '#ef4444', 'stroke-dasharray': '5 4' }));
   svg.append(el('text', { x: W - R, y: y(S.chance) - 5, fill: '#ef4444', 'font-size': 11, 'text-anchor': 'end' }, 'Guessing = 33%'));
-  svg.append(el('line', { x1: L, x2: W - R, y1: y(S.sig_line), y2: y(S.sig_line), stroke: '#64748b', 'stroke-dasharray': '2 4' }));
-  svg.append(el('text', { x: L + 6, y: y(S.sig_line) - 5, fill: '#94a3b8', 'font-size': 11 }, 'Clearly better than guessing = 38.4%'));
-  ks.forEach((k) => svg.append(el('text', { x: x(k), y: H - 24, fill: '#8aa0c0', 'font-size': 12, 'text-anchor': 'middle' }, String(k))));
-  svg.append(el('text', { x: (L + W - R) / 2, y: H - 6, fill: '#8aa0c0', 'font-size': 12, 'text-anchor': 'middle' }, 'Labelled trials per class from the new person'));
+  svg.append(el('line', { x1: L, x2: W - R, y1: y(S.sig_line), y2: y(S.sig_line), stroke: '#a99dc0', 'stroke-dasharray': '2 4' }));
+  svg.append(el('text', { x: L + 6, y: y(S.sig_line) - 5, fill: '#d5b8ff', 'font-size': 11 }, 'Clearly better than guessing = 38.4%'));
+  ks.forEach((k) => svg.append(el('text', { x: x(k), y: H - 24, fill: '#bdb4ce', 'font-size': 12, 'text-anchor': 'middle' }, String(k))));
+  svg.append(el('text', { x: (L + W - R) / 2, y: H - 6, fill: '#bdb4ce', 'font-size': 12, 'text-anchor': 'middle' }, 'Labelled trials per class from the new person'));
   Object.keys(S.methods).forEach((m) => {
     const pts = Object.keys(S.methods[m]).map(Number).sort((a, b) => a - b);
     const d = pts.map((k, i) => (i ? 'L' : 'M') + x(k) + ' ' + y(S.methods[m][k].mean)).join(' ');
@@ -55,17 +55,17 @@ function barChart(root) {
   const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': 'Accuracy for each of nine people' });
   const y = (v) => T + (1 - v) * (H - T - B);
   [0, 0.25, 0.5, 0.75, 1].forEach((v) => {
-    svg.append(el('line', { x1: L, x2: W - R, y1: y(v), y2: y(v), stroke: '#1e2a44' }));
-    svg.append(el('text', { x: L - 8, y: y(v) + 4, fill: '#8aa0c0', 'font-size': 12, 'text-anchor': 'end' }, Math.round(v * 100) + '%'));
+    svg.append(el('line', { x1: L, x2: W - R, y1: y(v), y2: y(v), stroke: '#2d1950' }));
+    svg.append(el('text', { x: L - 8, y: y(v) + 4, fill: '#bdb4ce', 'font-size': 12, 'text-anchor': 'end' }, Math.round(v * 100) + '%'));
   });
   const bw = (W - L - R) / ids.length;
   ids.forEach((s, i) => {
     const v = a[s], bx = L + i * bw + bw * 0.18, w = bw * 0.64;
-    const r = el('rect', { x: bx, y: y(v), width: w, height: y(0) - y(v), rx: 3, fill: v > S.sig_line ? '#22d3ee' : '#475569', tabindex: 0 });
+    const r = el('rect', { x: bx, y: y(v), width: w, height: y(0) - y(v), rx: 3, fill: v > S.sig_line ? '#8b3dff' : '#4a3d66', tabindex: 0 });
     r.append(el('title', {}, `Person ${s}: ${pct(v)}`));
     svg.append(r);
-    svg.append(el('text', { x: bx + w / 2, y: y(v) - 5, fill: '#e6edf7', 'font-size': 11, 'text-anchor': 'middle' }, Math.round(v * 100) + ''));
-    svg.append(el('text', { x: bx + w / 2, y: H - 20, fill: '#8aa0c0', 'font-size': 12, 'text-anchor': 'middle' }, 'P' + s));
+    svg.append(el('text', { x: bx + w / 2, y: y(v) - 5, fill: '#fff', 'font-size': 11, 'text-anchor': 'middle' }, Math.round(v * 100) + ''));
+    svg.append(el('text', { x: bx + w / 2, y: H - 20, fill: '#bdb4ce', 'font-size': 12, 'text-anchor': 'middle' }, 'P' + s));
   });
   svg.append(el('line', { x1: L, x2: W - R, y1: y(S.chance), y2: y(S.chance), stroke: '#ef4444', 'stroke-dasharray': '5 4' }));
   root.append(svg);
